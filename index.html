@@ -16,18 +16,25 @@ body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',-apple-sys
 .hname{font-size:26px;font-weight:700;letter-spacing:-.02em}
 .lupd{font-size:11px;color:var(--tx3);text-align:right;line-height:1.8}
 .lupd strong{display:block;font-size:13px;color:var(--tx2)}
-.ipanel{margin:20px 40px 0;background:var(--sur2);border:1px solid var(--acc);border-radius:12px;padding:16px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.iplbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
-.ipgrp{display:flex;align-items:center;gap:8px;flex:1;min-width:220px}
-.ipgrp label{font-size:12px;color:var(--tx2);white-space:nowrap}
-.ipin{background:var(--bg);border:1px solid var(--bor);border-radius:8px;color:var(--tx);font-family:inherit;font-size:14px;font-weight:600;padding:7px 12px;width:160px;outline:none;transition:border-color .2s}
+
+/* INPUT PANEL */
+.ipanel{margin:20px 40px 0;background:var(--sur2);border:1px solid var(--acc);border-radius:12px;padding:16px 22px}
+.ipanel-title{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.iprows{display:flex;flex-direction:column;gap:10px}
+.iprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.iprow label{font-size:12px;color:var(--tx2);min-width:160px}
+.ipin{background:var(--bg);border:1px solid var(--bor);border-radius:8px;color:var(--tx);font-family:inherit;font-size:13px;font-weight:600;padding:6px 11px;width:140px;outline:none;transition:border-color .2s}
 .ipin:focus{border-color:var(--acc)}
-.ipin::placeholder{color:var(--tx3);font-weight:400;font-size:12px}
-.ipunit{font-size:12px;color:var(--tx3)}
-.ipbtn{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .2s;white-space:nowrap}
+.ipin::placeholder{color:var(--tx3);font-weight:400;font-size:11px}
+.ipunit{font-size:11px;color:var(--tx3);white-space:nowrap}
+.ipnote{font-size:11px;color:var(--tx3)}
+.ip-divider{border:none;border-top:1px solid var(--bor);margin:10px 0}
+.ipbtn{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:8px 22px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .2s;margin-top:4px;align-self:flex-start}
 .ipbtn:hover{opacity:.85}
-.iphint{font-size:11px;color:var(--tx3);width:100%;margin-top:-4px}
+.iphint{font-size:11px;color:var(--tx3);margin-top:8px}
 .iphint a{color:var(--acc);text-decoration:none}
+
+/* NETWORTH BAR */
 .nwbar{margin:20px 40px 0;background:var(--sur);border:1px solid var(--bor);border-radius:14px;overflow:hidden;display:flex}
 .nwi{flex:1;padding:20px 24px;border-right:1px solid var(--bor)}
 .nwi:last-child{border-right:none}
@@ -35,6 +42,8 @@ body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',-apple-sys
 .nwv{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1}
 .nwv.grn{color:var(--grn)}.nwv.red{color:var(--red)}.nwv.acc{color:var(--acc)}
 .nws{font-size:10px;color:var(--tx3);margin-top:4px}
+
+/* GRID */
 .grid{padding:24px 40px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .card{background:var(--sur);border:1px solid var(--bor);border-radius:14px;overflow:hidden}
 .card.full{grid-column:1/-1}
@@ -53,12 +62,23 @@ body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',-apple-sys
 .rs{font-size:11px;color:var(--tx3);margin-top:1px}
 .ra{font-size:13px;font-weight:600;text-align:right}
 .ra.pos{color:var(--grn)}.ra.neg{color:var(--red)}.ra.neu{color:var(--tx)}.ra.dim{color:var(--tx2)}
+
+/* 퇴직연금 3단 박스 */
+.pension-box{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:10px 20px 14px;background:rgba(30,35,48,.5)}
+.pb{background:var(--sur2);border:1px solid var(--bor);border-radius:8px;padding:10px 12px}
+.pb-label{font-size:10px;color:var(--tx3);margin-bottom:4px;letter-spacing:.04em}
+.pb-val{font-size:13px;font-weight:700}
+.pb-val.grn{color:var(--grn)}.pb-val.acc{color:var(--acc)}.pb-val.amb{color:var(--amb)}
+
+/* CASHFLOW */
 .cf3{padding:14px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .cfbox{background:var(--sur2);border:1px solid var(--bor);border-radius:10px;padding:12px 14px}
 .cfl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin-bottom:5px}
 .cfv{font-size:18px;font-weight:700}
 .cfv.inc{color:var(--grn)}.cfv.exp{color:var(--red)}.cfv.neg2{color:var(--red)}.cfv.pos2{color:var(--grn)}
 .cfn{font-size:10px;color:var(--tx3);margin-top:2px}
+
+/* M+N TABS */
 .mftabs{display:flex;gap:6px;padding:14px 20px 0;flex-wrap:wrap}
 .mftab{font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;border:1px solid var(--bor);background:none;color:var(--tx2);cursor:pointer;font-family:inherit;transition:all .15s}
 .mftab:hover{border-color:var(--acc);color:var(--acc)}
@@ -75,6 +95,8 @@ body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',-apple-sys
 .mfsl{font-size:10px;color:var(--tx3);margin-bottom:3px}
 .mfsv{font-size:15px;font-weight:700}
 .evtag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;background:rgba(79,142,247,.15);color:var(--acc);margin-left:6px}
+
+/* TIMELINE */
 .tl{padding:14px 20px 18px}
 .tli{display:flex;gap:14px;padding:10px 0;position:relative}
 .tli:not(:last-child)::after{content:'';position:absolute;left:16px;top:36px;width:2px;height:calc(100% - 12px);background:var(--bor)}
@@ -84,6 +106,8 @@ body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',-apple-sys
 .tlit{font-size:13px;font-weight:600}
 .tlidc{font-size:11px;color:var(--tx2);margin-top:1px}
 .tlidelta{font-size:12px;font-weight:700;color:var(--grn);margin-top:2px}
+
+/* PROGRESS */
 .pw{padding:14px 20px 18px}
 .pi{margin-bottom:14px}
 .pi:last-child{margin-bottom:0}
@@ -92,8 +116,11 @@ body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',-apple-sys
 .pinum{font-size:11px;color:var(--tx3)}
 .pitrk{height:6px;background:var(--sur2);border-radius:99px;overflow:hidden}
 .pifil{height:100%;border-radius:99px}
+
+/* FOOTER */
 .footer{margin:24px 40px 0;padding:16px 0 0;border-top:1px solid var(--bor);display:flex;justify-content:space-between}
 .fn{font-size:11px;color:var(--tx3)}
+
 @media(max-width:768px){
   .hdr,.ipanel,.nwbar,.grid,.footer{margin-left:16px;margin-right:16px}
   .nwbar{flex-direction:column}
@@ -101,14 +128,17 @@ body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',-apple-sys
   .nwi:last-child{border-bottom:none}
   .grid{grid-template-columns:1fr;padding:16px 16px 0}
   .card.full{grid-column:1}
-  .cf3,.mfsum{grid-template-columns:1fr}
+  .cf3,.mfsum,.pension-box{grid-template-columns:1fr}
   .mftabs{gap:4px}
   .mftab{font-size:10px;padding:4px 9px}
+  .iprow label{min-width:120px}
+  .ipin{width:120px}
 }
 </style>
 </head>
 <body>
 
+<!-- HEADER -->
 <div class="hdr">
   <div class="htop">
     <div>
@@ -119,68 +149,114 @@ body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',-apple-sys
   </div>
 </div>
 
+<!-- INPUT PANEL -->
 <div class="ipanel">
-  <span class="iplbl">📋 월별 시세 업데이트</span>
-  <div class="ipgrp">
-    <label for="homeIn">주거용 부동산 (KB 기준)</label>
-    <input class="ipin" id="homeIn" type="number" min="10000" step="100" placeholder="예: 85000 → 8.5억" />
-    <span class="ipunit">만원</span>
+  <div class="ipanel-title">📋 자산 현황 업데이트</div>
+  <div class="iprows">
+    <div class="iprow">
+      <label>주거용 부동산 (KB 기준)</label>
+      <input class="ipin" id="inHome" type="number" step="100" placeholder="만원 단위" value="180000" />
+      <span class="ipunit">만원</span>
+      <span class="ipnote">→ <span id="previewHome">18억</span></span>
+    </div>
+    <hr class="ip-divider">
+    <div class="iprow">
+      <label>예금 (보통예금 등)</label>
+      <input class="ipin" id="inDeposit" type="number" step="10" placeholder="만원 단위" value="0" />
+      <span class="ipunit">만원</span>
+    </div>
+    <div class="iprow">
+      <label>투자 계좌</label>
+      <input class="ipin" id="inInvest" type="number" step="10" placeholder="만원 단위" value="0" />
+      <span class="ipunit">만원</span>
+    </div>
+    <div class="iprow">
+      <label>장기 저축 수단</label>
+      <input class="ipin" id="inSavings" type="number" step="10" placeholder="만원 단위" value="0" />
+      <span class="ipunit">만원</span>
+    </div>
+    <hr class="ip-divider">
+    <div class="iprow">
+      <label>퇴직연금 — 납입금액</label>
+      <input class="ipin" id="inPenPaid" type="number" step="10" placeholder="만원 단위" value="0" />
+      <span class="ipunit">만원</span>
+    </div>
+    <div class="iprow">
+      <label>퇴직연금 — 현재금액</label>
+      <input class="ipin" id="inPenNow" type="number" step="10" placeholder="만원 단위" value="0" />
+      <span class="ipunit">만원</span>
+    </div>
+    <button class="ipbtn" id="applyBtn">적용</button>
+    <div class="iphint">주거용 부동산 → <a href="https://kbland.kr" target="_blank">kbland.kr</a> 실거래가 확인 &nbsp;·&nbsp; 상업용 부동산 9,000만 고정</div>
   </div>
-  <button class="ipbtn" id="applyBtn">적용</button>
-  <div class="iphint">KB부동산 실거래가 확인 → <a href="https://kbland.kr" target="_blank">kbland.kr</a> &nbsp;·&nbsp; 상업용 부동산 9,000만 고정</div>
 </div>
 
+<!-- NETWORTH BAR -->
 <div class="nwbar">
-  <div class="nwi"><div class="nwl">총 자산</div><div class="nwv acc" id="nwAsset">시세 입력 필요</div><div class="nws">부동산 + 금융</div></div>
+  <div class="nwi"><div class="nwl">총 자산</div><div class="nwv acc" id="nwAsset">—</div><div class="nws">부동산 + 금융</div></div>
   <div class="nwi"><div class="nwl">총 부채</div><div class="nwv red" id="nwLiab">—</div><div class="nws">대출 · 할부 · 차입금</div></div>
-  <div class="nwi"><div class="nwl">순자산</div><div class="nwv" id="nwNet">시세 입력 후 산출</div><div class="nws">자산 − 부채</div></div>
-  <div class="nwi"><div class="nwl">현재 월 잉여금</div><div class="nwv red">△33만</div><div class="nws">생활비 미포함 기준</div></div>
+  <div class="nwi"><div class="nwl">순자산</div><div class="nwv" id="nwNet">—</div><div class="nws">자산 − 부채</div></div>
+  <div class="nwi"><div class="nwl">현재 월 잉여금</div><div class="nwv red" id="nwSurplus">—</div><div class="nws">생활비 미포함 기준</div></div>
 </div>
 
+<!-- GRID -->
 <div class="grid">
 
+  <!-- 자산 현황 -->
   <div class="card">
-    <div class="ch"><span class="ct">자산 현황</span><span class="badge bc" id="assetBadge">시세 미입력</span></div>
+    <div class="ch"><span class="ct">자산 현황</span><span class="badge bc" id="assetBadge">—</span></div>
     <div class="slbl">부동산</div>
-    <div class="row"><div class="rl"><div class="dot da"></div><div><div class="rn">주거용 부동산</div><div class="rs">거주 중 · KB 실거래가 기준</div></div></div><div class="ra neu" id="homeDisp">— 입력 필요</div></div>
+    <div class="row"><div class="rl"><div class="dot da"></div><div><div class="rn">주거용 부동산</div><div class="rs">거주 중 · KB 실거래가 기준</div></div></div><div class="ra neu" id="dHomePrice">—</div></div>
     <div class="row"><div class="rl"><div class="dot da2"></div><div><div class="rn">상업용 부동산</div><div class="rs">임대 수익 30만/월 · 고정</div></div></div><div class="ra neu">9,000만</div></div>
     <div class="slbl">금융 자산</div>
-    <div class="row"><div class="rl"><div class="dot dg"></div><div><div class="rn">투자 계좌</div><div class="rs">유동성 자산 · 필요시 매도 가능</div></div></div><div class="ra pos">보유 중</div></div>
-    <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">장기 저축 수단</div><div class="rs">유동성 제한</div></div></div><div class="ra dim">장기 보유</div></div>
-    <div class="row"><div class="rl"><div class="dot da"></div><div><div class="rn">퇴직 연금</div><div class="rs">노후 대비</div></div></div><div class="ra dim">적립 중</div></div>
-    <div class="row"><div class="rl"><div class="dot dgr"></div><div><div class="rn">유동 현금</div><div class="rs">즉시 사용 가능</div></div></div><div class="ra neu">보통예금</div></div>
+    <div class="row"><div class="rl"><div class="dot dgr"></div><div><div class="rn">예금</div><div class="rs">보통예금 · 즉시 사용 가능</div></div></div><div class="ra pos" id="dDeposit">—</div></div>
+    <div class="row"><div class="rl"><div class="dot dg"></div><div><div class="rn">투자 계좌</div><div class="rs">유동성 자산 · 필요시 매도 가능</div></div></div><div class="ra pos" id="dInvest">—</div></div>
+    <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">장기 저축 수단</div><div class="rs">유동성 제한</div></div></div><div class="ra dim" id="dSavings">—</div></div>
+    <!-- 퇴직연금 -->
+    <div class="row" style="flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:12px">
+      <div class="rl"><div class="dot da"></div><div class="rn">퇴직 연금</div></div>
+      <div class="pension-box" style="width:100%">
+        <div class="pb"><div class="pb-label">납입금액</div><div class="pb-val acc" id="dPenPaid">—</div></div>
+        <div class="pb"><div class="pb-label">현재금액</div><div class="pb-val grn" id="dPenNow">—</div></div>
+        <div class="pb"><div class="pb-label">수익률</div><div class="pb-val amb" id="dPenRate">—</div></div>
+      </div>
+    </div>
   </div>
 
+  <!-- 부채 현황 -->
   <div class="card">
     <div class="ch"><span class="ct">부채 현황</span><span class="badge br" id="liabBadge">—</span></div>
     <div class="row"><div class="rl"><div class="dot dr"></div><div><div class="rn">주택담보대출</div><div class="rs">원리금균등 · 월 248만</div></div></div><div class="ra neg">6억 5,332만</div></div>
     <div class="row"><div class="rl"><div class="dot dr"></div><div><div class="rn">추가 대출 (고금리)</div><div class="rs">월 108만 · 조기상환 검토</div></div></div><div class="ra neg">1억 4,947만</div></div>
-    <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">엄마 차입금</div><div class="rs">월 이자 60만 · 원금 상환 없음</div></div></div><div class="ra dim">1억 8,500만</div></div>
+    <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">엄마 차입금</div><div class="rs">월 이자 69.4만 · 원금 상환 없음</div></div></div><div class="ra dim">1억 8,500만</div></div>
     <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">LOCA MONEY</div><div class="rs">월 61만 · 27년 8월 완납</div></div></div><div class="ra dim">824만</div></div>
     <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">카드 할부</div><div class="rs">월 186만 · 26년 9월 완납</div></div></div><div class="ra dim">약 930만</div></div>
   </div>
 
+  <!-- 월 현금흐름 -->
   <div class="card full">
-    <div class="ch"><span class="ct">월 현금흐름 (현재)</span><span class="badge br">△33만 (생활비 미포함)</span></div>
+    <div class="ch"><span class="ct">월 현금흐름 (현재)</span><span class="badge br" id="cfBadge">—</span></div>
     <div class="cf3">
       <div class="cfbox"><div class="cfl">월 총 수입</div><div class="cfv inc">630만</div><div class="cfn">급여 600 + 임대 30</div></div>
-      <div class="cfbox"><div class="cfl">월 고정 지출</div><div class="cfv exp">663만</div><div class="cfn">대출·할부·이자 합계</div></div>
-      <div class="cfbox"><div class="cfl">월 잉여금</div><div class="cfv neg2">△33만</div><div class="cfn">생활비 별도</div></div>
+      <div class="cfbox"><div class="cfl">월 고정 지출</div><div class="cfv exp" id="cfExp">—</div><div class="cfn">대출·할부·이자 합계</div></div>
+      <div class="cfbox"><div class="cfl">월 잉여금</div><div class="cfv" id="cfSurplus">—</div><div class="cfn">생활비 별도</div></div>
     </div>
     <div class="slbl">고정 지출 내역</div>
     <div class="row"><div class="rl"><div class="dot dr"></div><div class="rn">주택담보대출 상환</div></div><div class="ra neg">−248만</div></div>
     <div class="row"><div class="rl"><div class="dot dr"></div><div class="rn">추가 대출 (고금리) 상환</div></div><div class="ra neg">−108만</div></div>
-    <div class="row"><div class="rl"><div class="dot damb"></div><div class="rn">엄마 차입금 이자</div></div><div class="ra neg">−60만</div></div>
+    <div class="row"><div class="rl"><div class="dot damb"></div><div class="rn">엄마 차입금 이자</div></div><div class="ra neg">−69.4만</div></div>
     <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">카드 할부</div><div class="rs">26년 9월 완납</div></div></div><div class="ra neg">−186만</div></div>
     <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">LOCA MONEY</div><div class="rs">27년 8월 완납</div></div></div><div class="ra neg">−61만</div></div>
   </div>
 
+  <!-- M+0~M+12 시뮬레이션 -->
   <div class="card full">
     <div class="ch"><span class="ct">월별 현금흐름 시뮬레이션</span><span class="badge bg">M+0 ~ M+12</span></div>
     <div class="mftabs" id="mfTabs"></div>
     <div class="mfbody" id="mfBody"></div>
   </div>
 
+  <!-- 타임라인 -->
   <div class="card">
     <div class="ch"><span class="ct">개선 타임라인</span><span class="badge bg">+250만 목표</span></div>
     <div class="tl">
@@ -190,6 +266,7 @@ body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',-apple-sys
     </div>
   </div>
 
+  <!-- 상환 진행률 -->
   <div class="card">
     <div class="ch"><span class="ct">상환 진행률</span><span class="badge ba">완납 목표</span></div>
     <div class="pw">
@@ -208,51 +285,149 @@ body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',-apple-sys
 </div>
 
 <script>
-const COMMERCIAL=90000000;
-const LIAB={mortgage:653320000,highInterest:149470000,momLoan:185000000,loca:8240000,card:9300000};
-const TOTAL_LIAB=Object.values(LIAB).reduce((a,b)=>a+b,0);
-const INCOME=6300000;
-const BASE_Y=2026,BASE_M=6;
-let homePrice=0,activeTab=0;
+// ── 고정값 ──
+const COMMERCIAL = 90000000;
+const LIAB = {
+  mortgage:     653320000,
+  highInterest: 149470000,
+  momLoan:      185000000,
+  loca:           8240000,
+  card:           9300000,
+};
+const TOTAL_LIAB = Object.values(LIAB).reduce((a,b)=>a+b,0);
+const INCOME = 6300000;
+const BASE_Y = 2026, BASE_M = 6;
 
+// 엄마 차입금 이자 정확값
+const MOM_INT = 693750;
+
+// ── 현재 자산 상태 (기본값) ──
+let state = {
+  home:    1800000000, // 18억
+  deposit: 0,
+  invest:  0,
+  savings: 0,
+  penPaid: 0,
+  penNow:  0,
+};
+
+let activeTab = 0;
+
+// ── 포맷 ──
 function fmt(n){
   const a=Math.abs(n);
   let s;
   if(a>=100000000){const e=Math.floor(a/100000000);const m=Math.round((a%100000000)/10000);s=m>0?e+'억 '+m.toLocaleString()+'만':e+'억';}
-  else s=Math.round(a/10000).toLocaleString()+'만';
+  else if(a>=10000) s=Math.round(a/10000).toLocaleString()+'만';
+  else s=Math.round(a).toLocaleString()+'원';
   return (n<0?'△':'')+s;
 }
+function fmtMan(n){ return Math.round(n/10000).toLocaleString()+'만'; }
 
+// ── 입력 미리보기 ──
+document.getElementById('inHome').addEventListener('input', function(){
+  const v = parseFloat(this.value)||0;
+  document.getElementById('previewHome').textContent = v>0?fmt(v*10000):'—';
+});
+
+// ── 적용 ──
+document.getElementById('applyBtn').addEventListener('click', applyAll);
+document.addEventListener('keydown', function(e){ if(e.key==='Enter') applyAll(); });
+
+function applyAll(){
+  const home    = parseFloat(document.getElementById('inHome').value)||0;
+  const deposit = parseFloat(document.getElementById('inDeposit').value)||0;
+  const invest  = parseFloat(document.getElementById('inInvest').value)||0;
+  const savings = parseFloat(document.getElementById('inSavings').value)||0;
+  const penPaid = parseFloat(document.getElementById('inPenPaid').value)||0;
+  const penNow  = parseFloat(document.getElementById('inPenNow').value)||0;
+
+  state = {
+    home:    home    * 10000,
+    deposit: deposit * 10000,
+    invest:  invest  * 10000,
+    savings: savings * 10000,
+    penPaid: penPaid * 10000,
+    penNow:  penNow  * 10000,
+  };
+  renderAll();
+}
+
+// ── 전체 렌더 ──
+function renderAll(){
+  const now = new Date();
+  document.getElementById('lastDate').textContent =
+    now.getFullYear()+'년 '+(now.getMonth()+1)+'월 '+now.getDate()+'일';
+
+  // 금융자산 합계
+  const finAsset = state.deposit + state.invest + state.savings + state.penNow;
+  const totalAsset = state.home + COMMERCIAL + finAsset;
+  const netWorth = totalAsset - TOTAL_LIAB;
+
+  // 순자산
+  document.getElementById('nwAsset').textContent = fmt(totalAsset);
+  document.getElementById('assetBadge').textContent = fmt(totalAsset);
+  document.getElementById('nwLiab').textContent = fmt(TOTAL_LIAB);
+  document.getElementById('liabBadge').textContent = fmt(TOTAL_LIAB);
+  const nwEl = document.getElementById('nwNet');
+  nwEl.textContent = fmt(netWorth);
+  nwEl.className = 'nwv '+(netWorth>=0?'grn':'red');
+
+  // 자산 카드
+  document.getElementById('dHomePrice').textContent = state.home>0 ? fmt(state.home) : '—';
+  document.getElementById('dDeposit').textContent   = state.deposit>0 ? fmt(state.deposit) : '—';
+  document.getElementById('dInvest').textContent    = state.invest>0  ? fmt(state.invest)  : '—';
+  document.getElementById('dSavings').textContent   = state.savings>0 ? fmt(state.savings) : '—';
+
+  // 퇴직연금
+  document.getElementById('dPenPaid').textContent = state.penPaid>0 ? fmt(state.penPaid) : '—';
+  document.getElementById('dPenNow').textContent  = state.penNow>0  ? fmt(state.penNow)  : '—';
+  if(state.penPaid>0){
+    const rate = ((state.penNow-state.penPaid)/state.penPaid*100).toFixed(1);
+    document.getElementById('dPenRate').textContent = (rate>=0?'+':'')+rate+'%';
+    document.getElementById('dPenRate').style.color = rate>=0?'var(--grn)':'var(--red)';
+  } else {
+    document.getElementById('dPenRate').textContent = '—';
+  }
+
+  // 현금흐름 (현재 M+0)
+  const curMonth = getMonth(0);
+  const surplus  = curMonth.surplus;
+  document.getElementById('cfExp').textContent = '−'+fmtMan(curMonth.totalExp);
+  const cfSEl = document.getElementById('cfSurplus');
+  cfSEl.textContent = fmt(surplus);
+  cfSEl.className = 'cfv '+(surplus>=0?'pos2':'neg2');
+  const cfBadgeEl = document.getElementById('cfBadge');
+  cfBadgeEl.textContent = fmt(surplus)+' (생활비 미포함)';
+  cfBadgeEl.className   = 'badge '+(surplus>=0?'bg':'br');
+
+  // 상단 월잉여
+  const nwsEl = document.getElementById('nwSurplus');
+  nwsEl.textContent = fmt(surplus);
+  nwsEl.className = 'nwv '+(surplus>=0?'grn':'red');
+
+  // 탭 재렌더
+  buildTabs();
+  renderTab(activeTab);
+}
+
+// ── 월별 계산 ──
 function getMonth(off){
-  let y=BASE_Y,m=BASE_M-1+off;
-  y+=Math.floor(m/12);m=((m%12)+12)%12;
+  let y=BASE_Y, m=BASE_M-1+off;
+  y+=Math.floor(m/12); m=((m%12)+12)%12;
   const mn=m+1;
   const label=y+'년 '+mn+'월';
-  let mortgage=2480000,hi=1080000,mom=600000,card=1860000,loca=610000;
+
+  let mortgage=2480000, hi=1080000, mom=MOM_INT, card=1860000, loca=610000;
   const events=[];
+
   if(y>2026||(y===2026&&mn>9)){card=0;events.push('카드 할부 완납');}
   if(y>2026||(y===2026&&mn>=12)){hi=720000;if(mn===12&&y===2026)events.push('5,000만 조기상환');}
   if(y>2027||(y===2027&&mn>8)){loca=0;events.push('LOCA 완납');}
+
   const totalExp=mortgage+hi+mom+card+loca;
   const surplus=INCOME-totalExp;
   return{label,y,mn,mortgage,hi,mom,card,loca,totalExp,surplus,events};
-}
-
-function renderNW(){
-  const now=new Date();
-  document.getElementById('lastDate').textContent=now.getFullYear()+'년 '+(now.getMonth()+1)+'월 '+now.getDate()+'일';
-  document.getElementById('nwLiab').textContent=fmt(TOTAL_LIAB);
-  document.getElementById('liabBadge').textContent=fmt(TOTAL_LIAB);
-  if(homePrice>0){
-    const total=homePrice+COMMERCIAL;
-    const net=total-TOTAL_LIAB;
-    document.getElementById('nwAsset').textContent=fmt(total);
-    document.getElementById('assetBadge').textContent=fmt(total);
-    document.getElementById('homeDisp').textContent=fmt(homePrice);
-    const el=document.getElementById('nwNet');
-    el.textContent=fmt(net);
-    el.className='nwv '+(net>=0?'grn':'red');
-  }
 }
 
 function buildTabs(){
@@ -262,7 +437,7 @@ function buildTabs(){
     const d=getMonth(i);
     const b=document.createElement('button');
     b.className='mftab'+(i===activeTab?' on':'');
-    b.textContent=i===0?'현재 M+0':'M+'+i;
+    b.textContent=i===0?'현재':'M+'+i;
     b.title=d.label;
     const idx=i;
     b.onclick=function(){activeTab=idx;buildTabs();renderTab(idx);};
@@ -273,7 +448,7 @@ function buildTabs(){
 function renderTab(i){
   const d=getMonth(i);
   const body=document.getElementById('mfBody');
-  const mx=6630000;
+  const mx=6700000;
   const pct=n=>Math.round(n/mx*100);
   const sc=d.surplus>=0?'var(--grn)':'var(--red)';
 
@@ -292,10 +467,13 @@ function renderTab(i){
 
   const barRows=rows.map(r=>{
     const gone=r.val===0;
+    const dispVal = r.val < 10000
+      ? Math.round(r.val).toLocaleString()+'원'
+      : Math.round(r.val/10000*10)/10+'만';
     return '<div class="mfbw">'+
       '<div class="mfbh">'+
       '<span class="mfbl" style="color:'+(gone?'var(--tx3)':'var(--tx2)')+';text-decoration:'+(gone?'line-through':'none')+'">'+r.lbl+'</span>'+
-      '<span class="mfbv" style="color:'+(gone?'var(--tx3)':r.col)+'">'+(gone?'완납 ✓':'−'+Math.round(r.val/10000).toLocaleString()+'만')+'</span>'+
+      '<span class="mfbv" style="color:'+(gone?'var(--tx3)':r.col)+'">'+(gone?'완납 ✓':'−'+dispVal)+'</span>'+
       '</div>'+
       '<div class="mftrk"><div class="mffil" style="width:'+(gone?0:pct(r.val))+'%;background:'+r.col+';opacity:'+(gone?.3:1)+'"></div></div>'+
       '</div>';
@@ -312,19 +490,10 @@ function renderTab(i){
     '<div style="font-size:10px;color:var(--tx3);margin-top:10px">※ 생활비 미포함 기준</div>';
 }
 
-function applyPrice(){
-  const raw=parseFloat(document.getElementById('homeIn').value);
-  if(!raw||raw<10000){alert('만원 단위로 입력해주세요.\n예: 85000 → 8억 5,000만원');return;}
-  homePrice=raw*10000;
-  renderNW();
-}
-
-document.getElementById('applyBtn').addEventListener('click',applyPrice);
-document.getElementById('homeIn').addEventListener('keydown',function(e){if(e.key==='Enter')applyPrice();});
-
-renderNW();
-buildTabs();
-renderTab(0);
+// ── 초기 실행 ──
+// 입력창 기본값 반영
+document.getElementById('previewHome').textContent = '18억';
+renderAll();
 </script>
 </body>
 </html>
