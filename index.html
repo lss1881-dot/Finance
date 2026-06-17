@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수산 재무 현황</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{--bg:#0d0f14;--sur:#161921;--sur2:#1e2330;--bor:#2a3040;--acc:#4f8ef7;--acc2:#7c5cbf;--grn:#3ecf8e;--red:#f76f6f;--amb:#f5a623;--tx:#e8eaf0;--tx2:#8a91a8;--tx3:#5a6278}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Space Grotesk',-apple-system,sans-serif;min-height:100vh;padding-bottom:60px}
+.hdr{background:linear-gradient(135deg,#0d0f14,#131829 60%,#0f1520);border-bottom:1px solid var(--bor);padding:32px 40px 24px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:-80px;right:-80px;width:320px;height:320px;background:radial-gradient(circle,rgba(79,142,247,.12),transparent 70%);pointer-events:none}
+.htop{display:flex;justify-content:space-between;align-items:flex-start}
+.hey{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-bottom:6px}
+.hname{font-size:26px;font-weight:700;letter-spacing:-.02em}
+.lupd{font-size:11px;color:var(--tx3);text-align:right;line-height:1.8}
+.lupd strong{display:block;font-size:13px;color:var(--tx2)}
+.ipanel{margin:20px 40px 0;background:var(--sur2);border:1px solid var(--acc);border-radius:12px;padding:16px 22px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.iplbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);white-space:nowrap}
+.ipgrp{display:flex;align-items:center;gap:8px;flex:1;min-width:220px}
+.ipgrp label{font-size:12px;color:var(--tx2);white-space:nowrap}
+.ipin{background:var(--bg);border:1px solid var(--bor);border-radius:8px;color:var(--tx);font-family:inherit;font-size:14px;font-weight:600;padding:7px 12px;width:160px;outline:none;transition:border-color .2s}
+.ipin:focus{border-color:var(--acc)}
+.ipin::placeholder{color:var(--tx3);font-weight:400;font-size:12px}
+.ipunit{font-size:12px;color:var(--tx3)}
+.ipbtn{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:8px 20px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:opacity .2s;white-space:nowrap}
+.ipbtn:hover{opacity:.85}
+.iphint{font-size:11px;color:var(--tx3);width:100%;margin-top:-4px}
+.iphint a{color:var(--acc);text-decoration:none}
+.nwbar{margin:20px 40px 0;background:var(--sur);border:1px solid var(--bor);border-radius:14px;overflow:hidden;display:flex}
+.nwi{flex:1;padding:20px 24px;border-right:1px solid var(--bor)}
+.nwi:last-child{border-right:none}
+.nwl{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin-bottom:8px}
+.nwv{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.nwv.grn{color:var(--grn)}.nwv.red{color:var(--red)}.nwv.acc{color:var(--acc)}
+.nws{font-size:10px;color:var(--tx3);margin-top:4px}
+.grid{padding:24px 40px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--sur);border:1px solid var(--bor);border-radius:14px;overflow:hidden}
+.card.full{grid-column:1/-1}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 12px;border-bottom:1px solid var(--bor)}
+.ct{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px}
+.bg{background:rgba(62,207,142,.12);color:var(--grn)}.br{background:rgba(247,111,111,.12);color:var(--red)}.ba{background:rgba(245,166,35,.12);color:var(--amb)}.bc{background:rgba(79,142,247,.12);color:var(--acc)}
+.slbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);padding:8px 20px 2px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;border-bottom:1px solid rgba(42,48,64,.5);transition:background .15s}
+.row:last-child{border-bottom:none}
+.row:hover{background:rgba(255,255,255,.02)}
+.rl{display:flex;align-items:center;gap:9px}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dg{background:var(--grn)}.da{background:var(--acc)}.da2{background:var(--acc2)}.damb{background:var(--amb)}.dr{background:var(--red)}.dgr{background:var(--tx3)}
+.rn{font-size:13px;font-weight:500}
+.rs{font-size:11px;color:var(--tx3);margin-top:1px}
+.ra{font-size:13px;font-weight:600;text-align:right}
+.ra.pos{color:var(--grn)}.ra.neg{color:var(--red)}.ra.neu{color:var(--tx)}.ra.dim{color:var(--tx2)}
+.cf3{padding:14px 20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.cfbox{background:var(--sur2);border:1px solid var(--bor);border-radius:10px;padding:12px 14px}
+.cfl{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin-bottom:5px}
+.cfv{font-size:18px;font-weight:700}
+.cfv.inc{color:var(--grn)}.cfv.exp{color:var(--red)}.cfv.neg2{color:var(--red)}.cfv.pos2{color:var(--grn)}
+.cfn{font-size:10px;color:var(--tx3);margin-top:2px}
+.mftabs{display:flex;gap:6px;padding:14px 20px 0;flex-wrap:wrap}
+.mftab{font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;border:1px solid var(--bor);background:none;color:var(--tx2);cursor:pointer;font-family:inherit;transition:all .15s}
+.mftab:hover{border-color:var(--acc);color:var(--acc)}
+.mftab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.mfbody{padding:14px 20px 18px}
+.mfbw{margin-bottom:10px}
+.mfbh{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.mfbl{font-size:12px;color:var(--tx2)}
+.mfbv{font-size:12px;font-weight:700}
+.mftrk{height:7px;background:var(--sur2);border-radius:99px;overflow:hidden}
+.mffil{height:100%;border-radius:99px;transition:width .4s ease}
+.mfsum{margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.mfsbox{background:var(--sur2);border-radius:10px;padding:10px 14px;border-left:3px solid}
+.mfsl{font-size:10px;color:var(--tx3);margin-bottom:3px}
+.mfsv{font-size:15px;font-weight:700}
+.evtag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:10px;background:rgba(79,142,247,.15);color:var(--acc);margin-left:6px}
+.tl{padding:14px 20px 18px}
+.tli{display:flex;gap:14px;padding:10px 0;position:relative}
+.tli:not(:last-child)::after{content:'';position:absolute;left:16px;top:36px;width:2px;height:calc(100% - 12px);background:var(--bor)}
+.tlidot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;z-index:1;position:relative}
+.tlib{flex:1;padding-top:3px}
+.tlid{font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--tx3);text-transform:uppercase;margin-bottom:1px}
+.tlit{font-size:13px;font-weight:600}
+.tlidc{font-size:11px;color:var(--tx2);margin-top:1px}
+.tlidelta{font-size:12px;font-weight:700;color:var(--grn);margin-top:2px}
+.pw{padding:14px 20px 18px}
+.pi{margin-bottom:14px}
+.pi:last-child{margin-bottom:0}
+.pih{display:flex;justify-content:space-between;margin-bottom:5px}
+.pin{font-size:12px;font-weight:500}
+.pinum{font-size:11px;color:var(--tx3)}
+.pitrk{height:6px;background:var(--sur2);border-radius:99px;overflow:hidden}
+.pifil{height:100%;border-radius:99px}
+.footer{margin:24px 40px 0;padding:16px 0 0;border-top:1px solid var(--bor);display:flex;justify-content:space-between}
+.fn{font-size:11px;color:var(--tx3)}
+@media(max-width:768px){
+  .hdr,.ipanel,.nwbar,.grid,.footer{margin-left:16px;margin-right:16px}
+  .nwbar{flex-direction:column}
+  .nwi{border-right:none;border-bottom:1px solid var(--bor)}
+  .nwi:last-child{border-bottom:none}
+  .grid{grid-template-columns:1fr;padding:16px 16px 0}
+  .card.full{grid-column:1}
+  .cf3,.mfsum{grid-template-columns:1fr}
+  .mftabs{gap:4px}
+  .mftab{font-size:10px;padding:4px 9px}
+}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="htop">
+    <div>
+      <div class="hey">Personal Finance Dashboard</div>
+      <div class="hname">수산 재무 현황</div>
+    </div>
+    <div class="lupd">마지막 업데이트<strong id="lastDate">—</strong></div>
+  </div>
+</div>
+
+<div class="ipanel">
+  <span class="iplbl">📋 월별 시세 업데이트</span>
+  <div class="ipgrp">
+    <label for="homeIn">주거용 부동산 (KB 기준)</label>
+    <input class="ipin" id="homeIn" type="number" min="10000" step="100" placeholder="예: 85000 → 8.5억" />
+    <span class="ipunit">만원</span>
+  </div>
+  <button class="ipbtn" id="applyBtn">적용</button>
+  <div class="iphint">KB부동산 실거래가 확인 → <a href="https://kbland.kr" target="_blank">kbland.kr</a> &nbsp;·&nbsp; 상업용 부동산 9,000만 고정</div>
+</div>
+
+<div class="nwbar">
+  <div class="nwi"><div class="nwl">총 자산</div><div class="nwv acc" id="nwAsset">시세 입력 필요</div><div class="nws">부동산 + 금융</div></div>
+  <div class="nwi"><div class="nwl">총 부채</div><div class="nwv red" id="nwLiab">—</div><div class="nws">대출 · 할부 · 차입금</div></div>
+  <div class="nwi"><div class="nwl">순자산</div><div class="nwv" id="nwNet">시세 입력 후 산출</div><div class="nws">자산 − 부채</div></div>
+  <div class="nwi"><div class="nwl">현재 월 잉여금</div><div class="nwv red">△33만</div><div class="nws">생활비 미포함 기준</div></div>
+</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="ch"><span class="ct">자산 현황</span><span class="badge bc" id="assetBadge">시세 미입력</span></div>
+    <div class="slbl">부동산</div>
+    <div class="row"><div class="rl"><div class="dot da"></div><div><div class="rn">주거용 부동산</div><div class="rs">거주 중 · KB 실거래가 기준</div></div></div><div class="ra neu" id="homeDisp">— 입력 필요</div></div>
+    <div class="row"><div class="rl"><div class="dot da2"></div><div><div class="rn">상업용 부동산</div><div class="rs">임대 수익 30만/월 · 고정</div></div></div><div class="ra neu">9,000만</div></div>
+    <div class="slbl">금융 자산</div>
+    <div class="row"><div class="rl"><div class="dot dg"></div><div><div class="rn">투자 계좌</div><div class="rs">유동성 자산 · 필요시 매도 가능</div></div></div><div class="ra pos">보유 중</div></div>
+    <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">장기 저축 수단</div><div class="rs">유동성 제한</div></div></div><div class="ra dim">장기 보유</div></div>
+    <div class="row"><div class="rl"><div class="dot da"></div><div><div class="rn">퇴직 연금</div><div class="rs">노후 대비</div></div></div><div class="ra dim">적립 중</div></div>
+    <div class="row"><div class="rl"><div class="dot dgr"></div><div><div class="rn">유동 현금</div><div class="rs">즉시 사용 가능</div></div></div><div class="ra neu">보통예금</div></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">부채 현황</span><span class="badge br" id="liabBadge">—</span></div>
+    <div class="row"><div class="rl"><div class="dot dr"></div><div><div class="rn">주택담보대출</div><div class="rs">원리금균등 · 월 248만</div></div></div><div class="ra neg">6억 5,332만</div></div>
+    <div class="row"><div class="rl"><div class="dot dr"></div><div><div class="rn">추가 대출 (고금리)</div><div class="rs">월 108만 · 조기상환 검토</div></div></div><div class="ra neg">1억 4,947만</div></div>
+    <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">엄마 차입금</div><div class="rs">월 이자 60만 · 원금 상환 없음</div></div></div><div class="ra dim">1억 8,500만</div></div>
+    <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">LOCA MONEY</div><div class="rs">월 61만 · 27년 8월 완납</div></div></div><div class="ra dim">824만</div></div>
+    <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">카드 할부</div><div class="rs">월 186만 · 26년 9월 완납</div></div></div><div class="ra dim">약 930만</div></div>
+  </div>
+
+  <div class="card full">
+    <div class="ch"><span class="ct">월 현금흐름 (현재)</span><span class="badge br">△33만 (생활비 미포함)</span></div>
+    <div class="cf3">
+      <div class="cfbox"><div class="cfl">월 총 수입</div><div class="cfv inc">630만</div><div class="cfn">급여 600 + 임대 30</div></div>
+      <div class="cfbox"><div class="cfl">월 고정 지출</div><div class="cfv exp">663만</div><div class="cfn">대출·할부·이자 합계</div></div>
+      <div class="cfbox"><div class="cfl">월 잉여금</div><div class="cfv neg2">△33만</div><div class="cfn">생활비 별도</div></div>
+    </div>
+    <div class="slbl">고정 지출 내역</div>
+    <div class="row"><div class="rl"><div class="dot dr"></div><div class="rn">주택담보대출 상환</div></div><div class="ra neg">−248만</div></div>
+    <div class="row"><div class="rl"><div class="dot dr"></div><div class="rn">추가 대출 (고금리) 상환</div></div><div class="ra neg">−108만</div></div>
+    <div class="row"><div class="rl"><div class="dot damb"></div><div class="rn">엄마 차입금 이자</div></div><div class="ra neg">−60만</div></div>
+    <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">카드 할부</div><div class="rs">26년 9월 완납</div></div></div><div class="ra neg">−186만</div></div>
+    <div class="row"><div class="rl"><div class="dot damb"></div><div><div class="rn">LOCA MONEY</div><div class="rs">27년 8월 완납</div></div></div><div class="ra neg">−61만</div></div>
+  </div>
+
+  <div class="card full">
+    <div class="ch"><span class="ct">월별 현금흐름 시뮬레이션</span><span class="badge bg">M+0 ~ M+12</span></div>
+    <div class="mftabs" id="mfTabs"></div>
+    <div class="mfbody" id="mfBody"></div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">개선 타임라인</span><span class="badge bg">+250만 목표</span></div>
+    <div class="tl">
+      <div class="tli"><div class="tlidot" style="background:rgba(62,207,142,.15)">◷</div><div class="tlib"><div class="tlid">2026년 9월</div><div class="tlit">카드 할부 완납</div><div class="tlidc">월 186만 지출 소멸</div><div class="tlidelta">월 +186만 개선</div></div></div>
+      <div class="tli"><div class="tlidot" style="background:rgba(79,142,247,.15)">◷</div><div class="tlib"><div class="tlid">2026년 연말</div><div class="tlit">추가 대출 5,000만 조기상환</div><div class="tlidc">고금리 대출 부분 상환</div><div class="tlidelta">월 +36만 개선</div></div></div>
+      <div class="tli"><div class="tlidot" style="background:rgba(62,207,142,.2)">★</div><div class="tlib"><div class="tlid">2027년 8월</div><div class="tlit">LOCA MONEY 완납</div><div class="tlidc">월 61만 지출 소멸</div><div class="tlidelta">월 잉여 +250만 도달 🎯</div></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">상환 진행률</span><span class="badge ba">완납 목표</span></div>
+    <div class="pw">
+      <div class="pi"><div class="pih"><span class="pin">카드 할부</span><span class="pinum">잔여 5개월 → 26.09</span></div><div class="pitrk"><div class="pifil" style="width:58%;background:linear-gradient(90deg,#f5a623,#f5d023)"></div></div></div>
+      <div class="pi"><div class="pih"><span class="pin">LOCA MONEY</span><span class="pinum">잔액 824만 → 27.08</span></div><div class="pitrk"><div class="pifil" style="width:35%;background:linear-gradient(90deg,#f5a623,#f5d023)"></div></div></div>
+      <div class="pi"><div class="pih"><span class="pin">추가 대출 (고금리)</span><span class="pinum">1억 4,947만 · 조기상환 검토</span></div><div class="pitrk"><div class="pifil" style="width:25%;background:linear-gradient(90deg,#f76f6f,#f5a623)"></div></div></div>
+      <div class="pi"><div class="pih"><span class="pin">주택담보대출</span><span class="pinum">6억 5,332만 · 장기 상환</span></div><div class="pitrk"><div class="pifil" style="width:15%;background:linear-gradient(90deg,#4f8ef7,#7c5cbf)"></div></div></div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="fn">※ KB부동산 기준 월 1회 수동 입력 · 생활비 별도</div>
+  <div class="fn">수산 개인 재무 현황 | 비공개</div>
+</div>
+
+<script>
+const COMMERCIAL=90000000;
+const LIAB={mortgage:653320000,highInterest:149470000,momLoan:185000000,loca:8240000,card:9300000};
+const TOTAL_LIAB=Object.values(LIAB).reduce((a,b)=>a+b,0);
+const INCOME=6300000;
+const BASE_Y=2026,BASE_M=6;
+let homePrice=0,activeTab=0;
+
+function fmt(n){
+  const a=Math.abs(n);
+  let s;
+  if(a>=100000000){const e=Math.floor(a/100000000);const m=Math.round((a%100000000)/10000);s=m>0?e+'억 '+m.toLocaleString()+'만':e+'억';}
+  else s=Math.round(a/10000).toLocaleString()+'만';
+  return (n<0?'△':'')+s;
+}
+
+function getMonth(off){
+  let y=BASE_Y,m=BASE_M-1+off;
+  y+=Math.floor(m/12);m=((m%12)+12)%12;
+  const mn=m+1;
+  const label=y+'년 '+mn+'월';
+  let mortgage=2480000,hi=1080000,mom=600000,card=1860000,loca=610000;
+  const events=[];
+  if(y>2026||(y===2026&&mn>9)){card=0;events.push('카드 할부 완납');}
+  if(y>2026||(y===2026&&mn>=12)){hi=720000;if(mn===12&&y===2026)events.push('5,000만 조기상환');}
+  if(y>2027||(y===2027&&mn>8)){loca=0;events.push('LOCA 완납');}
+  const totalExp=mortgage+hi+mom+card+loca;
+  const surplus=INCOME-totalExp;
+  return{label,y,mn,mortgage,hi,mom,card,loca,totalExp,surplus,events};
+}
+
+function renderNW(){
+  const now=new Date();
+  document.getElementById('lastDate').textContent=now.getFullYear()+'년 '+(now.getMonth()+1)+'월 '+now.getDate()+'일';
+  document.getElementById('nwLiab').textContent=fmt(TOTAL_LIAB);
+  document.getElementById('liabBadge').textContent=fmt(TOTAL_LIAB);
+  if(homePrice>0){
+    const total=homePrice+COMMERCIAL;
+    const net=total-TOTAL_LIAB;
+    document.getElementById('nwAsset').textContent=fmt(total);
+    document.getElementById('assetBadge').textContent=fmt(total);
+    document.getElementById('homeDisp').textContent=fmt(homePrice);
+    const el=document.getElementById('nwNet');
+    el.textContent=fmt(net);
+    el.className='nwv '+(net>=0?'grn':'red');
+  }
+}
+
+function buildTabs(){
+  const wrap=document.getElementById('mfTabs');
+  wrap.innerHTML='';
+  for(let i=0;i<=12;i++){
+    const d=getMonth(i);
+    const b=document.createElement('button');
+    b.className='mftab'+(i===activeTab?' on':'');
+    b.textContent=i===0?'현재 M+0':'M+'+i;
+    b.title=d.label;
+    const idx=i;
+    b.onclick=function(){activeTab=idx;buildTabs();renderTab(idx);};
+    wrap.appendChild(b);
+  }
+}
+
+function renderTab(i){
+  const d=getMonth(i);
+  const body=document.getElementById('mfBody');
+  const mx=6630000;
+  const pct=n=>Math.round(n/mx*100);
+  const sc=d.surplus>=0?'var(--grn)':'var(--red)';
+
+  let evHtml='';
+  if(d.events.length){
+    evHtml='<div style="margin-top:6px">'+d.events.map(e=>'<span class="evtag">🎉 '+e+'</span>').join('')+'</div>';
+  }
+
+  const rows=[
+    {lbl:'주택담보대출',val:d.mortgage,col:'var(--red)'},
+    {lbl:'추가 대출 (고금리)',val:d.hi,col:'var(--red)'},
+    {lbl:'엄마 차입금 이자',val:d.mom,col:'var(--amb)'},
+    {lbl:'카드 할부',val:d.card,col:'var(--amb)'},
+    {lbl:'LOCA MONEY',val:d.loca,col:'var(--amb)'},
+  ];
+
+  const barRows=rows.map(r=>{
+    const gone=r.val===0;
+    return '<div class="mfbw">'+
+      '<div class="mfbh">'+
+      '<span class="mfbl" style="color:'+(gone?'var(--tx3)':'var(--tx2)')+';text-decoration:'+(gone?'line-through':'none')+'">'+r.lbl+'</span>'+
+      '<span class="mfbv" style="color:'+(gone?'var(--tx3)':r.col)+'">'+(gone?'완납 ✓':'−'+Math.round(r.val/10000).toLocaleString()+'만')+'</span>'+
+      '</div>'+
+      '<div class="mftrk"><div class="mffil" style="width:'+(gone?0:pct(r.val))+'%;background:'+r.col+';opacity:'+(gone?.3:1)+'"></div></div>'+
+      '</div>';
+  }).join('');
+
+  body.innerHTML=
+    '<div style="font-size:13px;font-weight:700;color:var(--tx2);margin-bottom:10px">'+d.label+evHtml+'</div>'+
+    barRows+
+    '<div class="mfsum">'+
+    '<div class="mfsbox" style="border-color:var(--grn)"><div class="mfsl">월 수입</div><div class="mfsv" style="color:var(--grn)">+630만</div></div>'+
+    '<div class="mfsbox" style="border-color:var(--red)"><div class="mfsl">월 고정 지출</div><div class="mfsv" style="color:var(--red)">−'+Math.round(d.totalExp/10000).toLocaleString()+'만</div></div>'+
+    '<div class="mfsbox" style="border-color:'+sc+'"><div class="mfsl">월 잉여금</div><div class="mfsv" style="color:'+sc+'">'+fmt(d.surplus)+'</div></div>'+
+    '</div>'+
+    '<div style="font-size:10px;color:var(--tx3);margin-top:10px">※ 생활비 미포함 기준</div>';
+}
+
+function applyPrice(){
+  const raw=parseFloat(document.getElementById('homeIn').value);
+  if(!raw||raw<10000){alert('만원 단위로 입력해주세요.\n예: 85000 → 8억 5,000만원');return;}
+  homePrice=raw*10000;
+  renderNW();
+}
+
+document.getElementById('applyBtn').addEventListener('click',applyPrice);
+document.getElementById('homeIn').addEventListener('keydown',function(e){if(e.key==='Enter')applyPrice();});
+
+renderNW();
+buildTabs();
+renderTab(0);
+</script>
+</body>
+</html>
